@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Iron Lady AI Assistant</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .chat-box {
+            background: #ffffff;
+            padding: 20px;
+            width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #6a1b9a;
+        }
+
+        input {
+    	width: 100%;
+    	padding: 10px;
+    	margin-top: 10px;
+    	border-radius: 5px;
+    	border: 1px solid #ccc;
+    	box-sizing: border-box;   
+	}
+        
+
+        button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #6a1b9a;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #4a148c;
+        }
+
+        .response {
+            margin-top: 15px;
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            min-height: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-box">
+    <h2>Iron Lady AI Assistant</h2>
+
+    <input type="text" id="userInput" placeholder="Ask about Iron Lady..." />
+    <button onclick="sendMessage()">Send</button>
+
+    <div class="response" id="response">
+        Response will appear here...
+    </div>
+</div>
+
+<script>
+function sendMessage() {
+    const message = document.getElementById("userInput").value;
+
+    fetch("/chat?message=" + encodeURIComponent(message), {
+        method: "POST"
+    })
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById("response").innerText = data;
+    })
+    .catch(error => {
+        document.getElementById("response").innerText = "Something went wrong!";
+        console.error(error);
+    });
+}
+</script>
+
+</body>
+</html>
